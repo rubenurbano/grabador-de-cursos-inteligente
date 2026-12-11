@@ -3,37 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <meta name="theme-color" content="#1e3a8a">
+  <meta name="theme-color" content="#603218">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>Cuaderno Inteligente de Clases — Rubén Sbarsky</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <style>
     /* ==========================================================================
        SISTEMA DE DISEÑO — MOBILE FIRST (REFERENCIA: SAMSUNG GALAXY A02s 360px)
        Sin dependencias externas ni CDN. Tipografía nativa de alta legibilidad.
        ========================================================================== */
     :root {
-      --bg: #f4f6f9;
-      --surface: #ffffff;
-      --surface-alt: #eef2f7;
-      --border: #dce3ec;
-      --text: #111827;
-      --text-muted: #4b5563;
-      --text-soft: #6b7280;
-      --primary: #1d4ed8;
-      --primary-dark: #1e3a8a;
-      --primary-soft: #dbeafe;
-      --accent: #0f766e;
-      --accent-soft: #ccfbf1;
+      --bg: #FFF8F7;
+      --surface: #FFFFFF;
+      --surface-alt: #FFECEE;
+      --border: #FFD7D9;
+      --text: #603218;
+      --text-muted: #7C462A;
+      --text-soft: #843B1F;
+      --primary: #A74926;
+      --primary-dark: #603218;
+      --primary-soft: #FFD7D9;
+      --accent: #C4553B;
+      --accent-soft: #FFECEE;
       --danger: #dc2626;
       --danger-soft: #fee2e2;
       --warning: #b45309;
       --warning-soft: #fef3c7;
       --success: #15803d;
       --success-soft: #dcfce7;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
-      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.14);
+      --shadow-sm: 0 1px 2px rgba(96, 50, 24, 0.08);
+      --shadow-md: 0 4px 12px rgba(96, 50, 24, 0.12);
+      --shadow-lg: 0 10px 25px rgba(96, 50, 24, 0.2);
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
@@ -45,18 +48,18 @@
     }
 
     [data-theme="dark"] {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-alt: #273449;
-      --border: #334155;
-      --text: #f8fafc;
-      --text-muted: #cbd5e1;
-      --text-soft: #94a3b8;
-      --primary: #3b82f6;
-      --primary-dark: #2563eb;
-      --primary-soft: rgba(59, 130, 246, 0.18);
-      --accent: #14b8a6;
-      --accent-soft: rgba(20, 184, 166, 0.18);
+      --bg: #1F1008;
+      --surface: #2D170C;
+      --surface-alt: #3A1F10;
+      --border: #4D2815;
+      --text: #FFF1F0;
+      --text-muted: #F8DDDC;
+      --text-soft: #F99490;
+      --primary: #DD6450;
+      --primary-dark: #A74926;
+      --primary-soft: rgba(221, 100, 80, 0.2);
+      --accent: #F99490;
+      --accent-soft: rgba(249, 148, 144, 0.16);
       --danger: #ef4444;
       --danger-soft: rgba(239, 68, 68, 0.18);
       --warning: #f59e0b;
@@ -803,7 +806,7 @@
       align-items: center;
       z-index: 40;
       padding-bottom: env(safe-area-inset-bottom, 0);
-      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 -2px 10px rgba(31, 16, 8, 0.06);
     }
 
     .nav-item {
@@ -849,7 +852,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.62);
+      background: rgba(31, 16, 8, 0.62);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -899,7 +902,7 @@
     }
 
     .toast {
-      background: #111827;
+      background: #603218;
       color: #ffffff;
       padding: 12px 14px;
       border-radius: var(--radius-md);
@@ -914,8 +917,8 @@
     }
 
     [data-theme="dark"] .toast {
-      background: #f8fafc;
-      color: #0f172a;
+      background: #FFF1F0;
+      color: #1F1008;
     }
 
     .alert-box {
@@ -990,14 +993,14 @@
         width: 100%;
         padding: 16px;
         background: #ffffff;
-        color: #111827;
+        color: #603218;
         font-size: 12pt;
         line-height: 1.5;
       }
-      #print-area h1 { font-size: 18pt; border-bottom: 2px solid #1e3a8a; padding-bottom: 6px; }
-      #print-area h2 { font-size: 14pt; margin-top: 16px; color: #1e3a8a; }
-      #print-area .print-meta { font-size: 10pt; color: #4b5563; margin-bottom: 12px; }
-      #print-area .print-note { border: 1px solid #d1d5db; padding: 10px; border-radius: 6px; margin-bottom: 12px; page-break-inside: avoid; }
+      #print-area h1 { font-size: 18pt; border-bottom: 2px solid #603218; padding-bottom: 6px; }
+      #print-area h2 { font-size: 14pt; margin-top: 16px; color: #603218; }
+      #print-area .print-meta { font-size: 10pt; color: #7C462A; margin-bottom: 12px; }
+      #print-area .print-note { border: 1px solid #FFD7D9; padding: 10px; border-radius: 6px; margin-bottom: 12px; page-break-inside: avoid; }
     }
   </style>
 </head>
@@ -1245,6 +1248,7 @@
             <li>Cada 5 segundos se guarda un respaldo automático en tu teléfono para evitar pérdidas.</li>
             <li>Si necesitas hacer un descanso largo o cerrar la app, pulsa <strong>Interrumpir</strong>: luego podrás pulsar <strong>Continuar</strong> en esa sesión para añadir más audio.</li>
             <li>Por seguridad de Android/Chrome, el micrófono requiere abrir la web en <strong>HTTPS</strong> o <strong>localhost</strong>.</li>
+            <li>Mantén la pantalla encendida y esta app en primer plano mientras grabas; Android puede silenciar el micrófono si no.</li>
           </ul>
         </div>
       </section>
@@ -1469,8 +1473,8 @@
             </button>
           </div>
           <div class="divider"></div>
-          <label class="form-label" for="backup-import-file">Restaurar desde archivo de copia (.json)</label>
-          <input type="file" id="backup-import-file" accept=".json,application/json" class="form-input" style="padding:8px;" onchange="BackupUI.importBackup(event)">
+          <label class="form-label" for="backup-import-file">Restaurar desde archivo de copia (.zip o .json)</label>
+          <input type="file" id="backup-import-file" accept=".json,.zip,application/json,application/zip" class="form-input" style="padding:8px;" onchange="BackupUI.importBackup(event)">
         </div>
 
         <div class="card">
@@ -1568,6 +1572,13 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#39;');
+      },
+
+      safeUrl(u) {
+        u = String(u || '').trim();
+        if (!u) return '';
+        if (/^https?:\/\//i.test(u)) return u;
+        return /^[a-z][a-z0-9+.-]*:/i.test(u) ? '' : 'https://' + u;
       },
 
       formatDuration(totalSec) {
@@ -1900,6 +1911,8 @@
             new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' });
 
           await DB.open();
+          try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch {}
+          try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js'); } catch {}
           await this.reloadAll();
 
           // Crear un curso inicial de bienvenida si la BD está completamente vacía
@@ -1944,19 +1957,16 @@
         }
       },
 
-      async reloadAll() {
-        const [courses, sessions, audioSegments, notes, attachments] = await Promise.all([
-          DB.getAll('courses'),
-          DB.getAll('sessions'),
-          DB.getAll('audioSegments'),
-          DB.getAll('notes'),
-          DB.getAll('attachments')
-        ]);
-        State.courses = courses.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-        State.sessions = sessions.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-        State.audioSegments = audioSegments.sort((a, b) => (a.segmentIndex || 0) - (b.segmentIndex || 0));
-        State.notes = notes.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-        State.attachments = attachments.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      async reloadAll(only) {
+        const names = ['courses', 'sessions', 'audioSegments', 'notes', 'attachments'];
+        const res = await Promise.all(names.map(n => (!only || only.includes(n)) ? DB.getAll(n) : null));
+        const key = { courses: 'updatedAt', sessions: 'updatedAt', notes: 'updatedAt', attachments: 'createdAt' };
+        names.forEach((n, i) => {
+          if (!res[i]) return;
+          State[n] = n === 'audioSegments'
+            ? res[i].sort((a, b) => (a.segmentIndex || 0) - (b.segmentIndex || 0))
+            : res[i].sort((a, b) => (b[key[n]] || 0) - (a[key[n]] || 0));
+        });
       },
 
       getActiveCourses() {
@@ -2093,7 +2103,7 @@
                     <div class="card-meta">${Utils.escapeHtml(c ? c.name : 'Sin curso')} • ${Utils.formatDateTime(s.createdAt)}</div>
                   </div>
                   <span class="badge ${s.status === 'interrupted' ? 'badge-warning' : 'badge-success'}">
-                    ${s.status === 'interrupted' ? 'Interrumpida' : Utils.formatDuration(totalSec)}
+                    ${s.status === 'interrupted' ? 'Interrumpida · ' + Utils.formatDuration(totalSec) : Utils.formatDuration(totalSec)}
                   </span>
                 </div>
               </div>
@@ -2280,7 +2290,7 @@
             <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px; background:var(--surface-alt); border-radius:8px; margin-bottom:6px;">
               <div style="min-width:0;">
                 <div style="font-size:13px; font-weight:700;">${Utils.escapeHtml(m.title)}</div>
-                ${m.url ? `<a href="${Utils.escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer" style="font-size:12px; color:var(--primary); word-break:break-all;">${Utils.escapeHtml(m.url)}</a>` : ''}
+                ${m.url ? `<a href="${Utils.escapeHtml(Utils.safeUrl(m.url))}" target="_blank" rel="noopener noreferrer" style="font-size:12px; color:var(--primary); word-break:break-all;">${Utils.escapeHtml(m.url)}</a>` : ''}
               </div>
               <button class="btn btn-sm btn-soft-danger" onclick="CoursesUI.removeMaterial('${c.id}', '${m.id}')">✕</button>
             </div>
@@ -2343,7 +2353,7 @@
         const c = App.getCourseById(courseId);
         if (c) {
           c.materials = c.materials || [];
-          c.materials.push({ id: Utils.uid('mat'), title, url: url || '' });
+          c.materials.push({ id: Utils.uid('mat'), title, url: Utils.safeUrl(url) });
           c.updatedAt = Date.now();
           await DB.put('courses', c);
           await App.reloadAll();
@@ -2699,6 +2709,10 @@
             };
           }
 
+          if (track) {
+            track.onmute = () => UI.toast('El micrófono se silenció (pantalla bloqueada u otra app). Vuelve a esta app.', 6000);
+            track.onunmute = () => UI.toast('Micrófono activo de nuevo');
+          }
           this.startMeter();
           this.requestWakeLock();
           this.updateUI();
@@ -3008,7 +3022,9 @@
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible' && Recorder.isRecording) Recorder.requestWakeLock();
+      if (document.visibilityState === 'hidden') NotesUI.flush();
     });
+    window.addEventListener('pagehide', () => NotesUI.flush());
 
     // Protección ante cierre accidental durante una grabación activa
     window.addEventListener('beforeunload', (e) => {
@@ -3050,7 +3066,15 @@
         App.navigate('notes');
       },
 
+      flush() {
+        if (!this.saveTimer) return;
+        clearTimeout(this.saveTimer);
+        this.saveTimer = null;
+        this.saveNow();
+      },
+
       newNote(focus = true) {
+        this.flush();
         this.currentNote = {
           id: Utils.uid('note'),
           courseId: State.activeCourseId || (App.getActiveCourses()[0]?.id || ''),
@@ -3071,6 +3095,7 @@
       },
 
       loadNote(noteId) {
+        this.flush();
         const n = State.notes.find(x => x.id === noteId && !x.deletedAt);
         if (!n) return;
         this.currentNote = { ...n, isUnsavedNew: false };
@@ -3086,7 +3111,13 @@
         App.syncAllSelectors();
         document.getElementById('note-title').value = n.title || '';
         document.getElementById('note-topic').value = n.topic || '';
-        document.getElementById('note-course').value = n.courseId || State.activeCourseId || '';
+        const cs = document.getElementById('note-course');
+        cs.value = n.courseId || State.activeCourseId || '';
+        if (n.courseId && cs.value !== n.courseId) {
+          const oc = App.getCourseById(n.courseId);
+          cs.insertAdjacentHTML('beforeend', `<option value="${n.courseId}">${Utils.escapeHtml(oc ? oc.name + ' (papelera)' : 'Curso eliminado')}</option>`);
+          cs.value = n.courseId;
+        }
         this.refreshSessionDropdown(n.sessionId || '');
         document.getElementById('note-content').value = n.content || '';
         document.getElementById('note-autosave-status').textContent = n.isUnsavedNew ? 'Nuevo apunte' : 'Guardado ✓';
@@ -3111,11 +3142,12 @@
       scheduleAutoSave() {
         document.getElementById('note-autosave-status').textContent = 'Guardando...';
         clearTimeout(this.saveTimer);
-        this.saveTimer = setTimeout(() => this.saveNow(), 380);
+        this.saveTimer = setTimeout(() => { this.saveTimer = null; this.saveNow(); }, 380);
       },
 
       async saveNow() {
         if (!this.currentNote) return;
+        const noteRef = this.currentNote;
         const title = document.getElementById('note-title').value.trim();
         const topic = document.getElementById('note-topic').value.trim();
         const courseId = document.getElementById('note-course').value || State.activeCourseId;
@@ -3142,9 +3174,11 @@
         };
 
         await DB.put('notes', record);
-        this.currentNote = { ...record, isUnsavedNew: false };
-        Prefs.set('lastNoteId', record.id);
-        await App.reloadAll();
+        if (this.currentNote === noteRef) {
+          this.currentNote = { ...record, isUnsavedNew: false };
+          Prefs.set('lastNoteId', record.id);
+        }
+        await App.reloadAll(['notes']);
         document.getElementById('note-autosave-status').textContent = 'Guardado ✓';
         this.updateNotesBadge();
         App.renderHome();
@@ -3295,6 +3329,7 @@
        ========================================================================== */
     const SessionsUI = {
       currentTab: 'active',
+      limit: 10,
 
       switchTab(tab) {
         this.currentTab = tab;
@@ -3331,7 +3366,8 @@
           return;
         }
 
-        container.innerHTML = sessions.map(s => {
+        const shown = sessions.slice(0, this.limit);
+        container.innerHTML = shown.map(s => {
           const c = App.getCourseById(s.courseId);
           const segs = State.audioSegments.filter(a => a.sessionId === s.id);
           const linkedNotes = State.notes.filter(n => !n.deletedAt && n.sessionId === s.id);
@@ -3349,7 +3385,7 @@
                   <span style="font-size:12px; font-weight:700;">Parte ${idx + 1} • ${Utils.formatDuration(seg.durationSec)} (${Utils.formatBytes(seg.size)})</span>
                   <button class="btn btn-sm btn-soft-primary" onclick="SessionsUI.downloadSegment('${seg.id}')">Descargar</button>
                 </div>
-                ${url ? `<audio controls preload="metadata" src="${url}"></audio>` : '<div class="card-meta">Audio no disponible</div>'}
+                ${url ? `<audio controls preload="metadata" onloadedmetadata="SessionsUI.fixDur(this)" src="${url}"></audio>` : '<div class="card-meta">Audio no disponible</div>'}
               </div>
             `;
           }).join('');
@@ -3364,7 +3400,7 @@
                   </div>
                 </div>
                 <span class="badge ${s.status === 'interrupted' ? 'badge-warning' : 'badge-success'}">
-                  ${s.status === 'interrupted' ? 'Interrumpida' : Utils.formatDuration(totalSec)}
+                  ${s.status === 'interrupted' ? 'Interrumpida · ' + Utils.formatDuration(totalSec) : Utils.formatDuration(totalSec)}
                 </span>
               </div>
 
@@ -3383,7 +3419,13 @@
               </div>
             </div>
           `;
-        }).join('');
+        }).join('') + (sessions.length > shown.length ? `<button class="btn btn-soft btn-block" onclick="SessionsUI.limit += 10; SessionsUI.render()">Mostrar más (${sessions.length - shown.length})</button>` : '');
+      },
+
+      fixDur(a) {
+        if (a.duration !== Infinity) return;
+        a.currentTime = 1e101;
+        a.addEventListener('timeupdate', function h() { a.removeEventListener('timeupdate', h); a.currentTime = 0; });
       },
 
       downloadSegment(segId) {
@@ -3473,21 +3515,27 @@
         UI.toast('Elemento recuperado');
       },
 
-      async deleteForever(storeName, id) {
-        const ok = await UI.confirm(
-          'Eliminar definitivamente',
-          'Esta acción borrará el elemento de forma permanente y no se podrá deshacer.',
-          'Eliminar para siempre',
-          true
-        );
-        if (!ok) return;
-        if (storeName === 'sessions') {
-          const segs = State.audioSegments.filter(a => a.sessionId === id);
-          for (const seg of segs) await DB.delete('audioSegments', seg.id);
+      async purge(type, id) {
+        if (type === 'courses') {
+          for (const x of State.sessions.filter(v => v.courseId === id)) await this.purge('sessions', x.id);
+          for (const x of State.notes.filter(v => v.courseId === id)) await DB.delete('notes', x.id);
+          for (const x of State.attachments.filter(v => v.courseId === id)) await DB.delete('attachments', x.id);
         }
-        await DB.delete(storeName, id);
+        if (type === 'sessions') {
+          for (const g of State.audioSegments.filter(v => v.sessionId === id)) await DB.delete('audioSegments', g.id);
+        }
+        await DB.delete(type, id);
+      },
+
+      async deleteForever(storeName, id) {
+        const extra = storeName === 'courses' ? ' También se borrarán sus sesiones, audios, apuntes y adjuntos.' : '';
+        const ok = await UI.confirm('Eliminar definitivamente', 'Esta acción borrará el elemento de forma permanente y no se podrá deshacer.' + extra, 'Eliminar para siempre', true);
+        if (!ok) return;
+        await this.purge(storeName, id);
         await App.reloadAll();
+        App.syncAllSelectors();
         this.render();
+        App.renderHome();
         UI.toast('Eliminado definitivamente');
       }
     };
@@ -3695,19 +3743,67 @@
       async emptyTrashConfirm() {
         const count = SessionsUI.getTrashItems().length;
         if (count === 0) return UI.toast('La papelera ya está vacía');
-        const ok = await UI.confirm('Vaciar papelera', `¿Eliminar definitivamente los ${count} elementos de la papelera?`, 'Vaciar todo', true);
+        const ok = await UI.confirm('Vaciar papelera', `¿Eliminar definitivamente los ${count} elementos de la papelera? Los cursos eliminados se llevan sus sesiones, audios y apuntes.`, 'Vaciar todo', true);
         if (!ok) return;
-        for (const it of SessionsUI.getTrashItems()) {
-          if (it.type === 'sessions') {
-            const segs = State.audioSegments.filter(a => a.sessionId === it.id);
-            for (const s of segs) await DB.delete('audioSegments', s.id);
-          }
-          await DB.delete(it.type, it.id);
-        }
+        for (const it of SessionsUI.getTrashItems()) await SessionsUI.purge(it.type, it.id);
         await App.reloadAll();
+        App.syncAllSelectors();
         SessionsUI.render();
+        App.renderHome();
         this.refreshStorageInfo();
         UI.toast('Papelera vaciada');
+      }
+    };
+
+    const Zip = {
+      table: (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })(),
+      async crc(blob) {
+        let c = 0xFFFFFFFF;
+        for (let o = 0; o < blob.size; o += 1048576) {
+          const b = new Uint8Array(await blob.slice(o, o + 1048576).arrayBuffer());
+          for (let i = 0; i < b.length; i++) c = this.table[(c ^ b[i]) & 255] ^ (c >>> 8);
+        }
+        return (c ^ 0xFFFFFFFF) >>> 0;
+      },
+      async build(files) {
+        const enc = new TextEncoder(), parts = [], central = [];
+        let off = 0, csize = 0;
+        for (const f of files) {
+          const nm = enc.encode(f.name), crc = await this.crc(f.blob), sz = f.blob.size;
+          const h = new DataView(new ArrayBuffer(30));
+          h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true);
+          h.setUint32(14, crc, true); h.setUint32(18, sz, true); h.setUint32(22, sz, true); h.setUint16(26, nm.length, true);
+          parts.push(h.buffer, nm, f.blob);
+          const c = new DataView(new ArrayBuffer(46));
+          c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+          c.setUint32(16, crc, true); c.setUint32(20, sz, true); c.setUint32(24, sz, true); c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+          central.push(c.buffer, nm);
+          csize += 46 + nm.length; off += 30 + nm.length + sz;
+        }
+        const e = new DataView(new ArrayBuffer(22));
+        e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true);
+        e.setUint32(12, csize, true); e.setUint32(16, off, true);
+        return new Blob([...parts, ...central, e.buffer], { type: 'application/zip' });
+      },
+      async read(file) {
+        const tail = new Uint8Array(await file.slice(Math.max(0, file.size - 70000)).arrayBuffer());
+        let i = tail.length - 22;
+        while (i >= 0 && !(tail[i] === 0x50 && tail[i + 1] === 0x4b && tail[i + 2] === 5 && tail[i + 3] === 6)) i--;
+        if (i < 0) throw new Error('ZIP no válido');
+        const e = new DataView(tail.buffer, i);
+        const n = e.getUint16(10, true), cSize = e.getUint32(12, true), cOff = e.getUint32(16, true);
+        const cd = new DataView(await file.slice(cOff, cOff + cSize).arrayBuffer());
+        const dec = new TextDecoder(), out = {};
+        let p = 0;
+        for (let k = 0; k < n; k++) {
+          const size = cd.getUint32(p + 20, true), nl = cd.getUint16(p + 28, true), el = cd.getUint16(p + 30, true), cl = cd.getUint16(p + 32, true), lo = cd.getUint32(p + 42, true);
+          const name = dec.decode(new Uint8Array(cd.buffer, p + 46, nl));
+          const lh = new DataView(await file.slice(lo, lo + 30).arrayBuffer());
+          const ds = lo + 30 + lh.getUint16(26, true) + lh.getUint16(28, true);
+          out[name] = file.slice(ds, ds + size);
+          p += 46 + nl + el + cl;
+        }
+        return out;
       }
     };
 
@@ -3715,36 +3811,23 @@
       async exportBackup(includeBinaries = false) {
         try {
           UI.toast('Preparando copia de seguridad...', 2500);
-          const payload = {
-            app: 'CuadernoInteligenteRuben',
-            version: 1,
-            exportedAt: Date.now(),
-            includesBinaries: includeBinaries,
-            courses: State.courses,
-            sessions: State.sessions,
-            notes: State.notes,
-            audioSegments: [],
-            attachments: []
+          const strip = ({ blob, ...r }) => r;
+          const meta = {
+            app: 'CuadernoInteligenteRuben', version: 2, exportedAt: Date.now(), includesBinaries: includeBinaries,
+            courses: State.courses, sessions: State.sessions, notes: State.notes,
+            audioSegments: includeBinaries ? State.audioSegments.map(strip) : [],
+            attachments: includeBinaries ? State.attachments.map(strip) : []
           };
-
-          if (includeBinaries) {
-            for (const seg of State.audioSegments) {
-              const b64 = seg.blob ? await Utils.blobToBase64(seg.blob) : null;
-              payload.audioSegments.push({ ...seg, blob: null, blobBase64: b64 });
-            }
-            for (const att of State.attachments) {
-              const b64 = att.blob ? await Utils.blobToBase64(att.blob) : null;
-              payload.attachments.push({ ...att, blob: null, blobBase64: b64 });
-            }
-          }
-
-          const json = JSON.stringify(payload);
           const dateTag = new Date().toISOString().slice(0, 10);
-          const suffix = includeBinaries ? 'COMPLETA' : 'DATOS';
-          Utils.downloadBlob(
-            new Blob([json], { type: 'application/json' }),
-            `Copia_Cuaderno_Ruben_${suffix}_${dateTag}.json`
-          );
+          const json = new Blob([JSON.stringify(meta)], { type: 'application/json' });
+          if (!includeBinaries) {
+            Utils.downloadBlob(json, `Copia_Cuaderno_Ruben_DATOS_${dateTag}.json`);
+          } else {
+            const files = [{ name: 'datos.json', blob: json }];
+            State.audioSegments.forEach(g => { if (g.blob) files.push({ name: 'audio/' + g.id, blob: g.blob }); });
+            State.attachments.forEach(a => { if (a.blob) files.push({ name: 'adjuntos/' + a.id, blob: a.blob }); });
+            Utils.downloadBlob(await Zip.build(files), `Copia_Cuaderno_Ruben_COMPLETA_${dateTag}.zip`);
+          }
           UI.toast('Copia de seguridad descargada');
         } catch (err) {
           console.error(err);
@@ -3756,43 +3839,49 @@
         const file = event.target.files?.[0];
         event.target.value = '';
         if (!file) return;
-
         try {
-          const text = await file.text();
-          const data = JSON.parse(text);
+          let data, files = null;
+          if (/\.zip$/i.test(file.name)) {
+            files = await Zip.read(file);
+            if (!files['datos.json']) throw new Error('El ZIP no contiene datos.json');
+            data = JSON.parse(await files['datos.json'].text());
+          } else {
+            if (file.size > 120 * 1048576) { UI.toast('Esa copia JSON es demasiado grande. Usa la copia COMPLETA (.zip).', 5000); return; }
+            data = JSON.parse(await file.text());
+          }
           if (data.app !== 'CuadernoInteligenteRuben') {
             UI.toast('El archivo seleccionado no es una copia válida de esta aplicación.', 4000);
             return;
           }
+          const idRe = /^[\w.-]+$/;
+          const valid = r => r && typeof r.id === 'string' && idRe.test(r.id) &&
+            (!r.courseId || idRe.test(r.courseId)) && (!r.sessionId || idRe.test(r.sessionId));
+          const list = k => (Array.isArray(data[k]) ? data[k] : []).filter(valid);
+          const courses = list('courses'), sessions = list('sessions'), notes = list('notes');
+          const segs = list('audioSegments'), atts = list('attachments');
+          courses.forEach(c => { (c.materials || []).forEach(m => { m.url = Utils.safeUrl(m.url); }); });
 
-          const ok = await UI.confirm(
-            'Restaurar copia de seguridad',
-            `Se importarán ${data.courses?.length || 0} cursos, ${data.notes?.length || 0} apuntes y ${data.audioSegments?.length || 0} audios. Los registros con el mismo ID se actualizarán.`,
-            'Importar ahora',
-            false
-          );
+          const ok = await UI.confirm('Restaurar copia de seguridad',
+            `Se importarán ${courses.length} cursos, ${notes.length} apuntes y ${segs.length} audios. Los registros con el mismo ID se actualizarán.`,
+            'Importar ahora', false);
           if (!ok) return;
 
-          for (const c of (data.courses || [])) await DB.put('courses', c);
-          for (const s of (data.sessions || [])) await DB.put('sessions', s);
-          for (const n of (data.notes || [])) await DB.put('notes', n);
-
-          for (const seg of (data.audioSegments || [])) {
-            if (seg.blobBase64) {
-              const blob = Utils.base64ToBlob(seg.blobBase64, seg.mimeType || 'audio/webm');
-              const clean = { ...seg, blob };
+          for (const c of courses) await DB.put('courses', c);
+          for (const x of sessions) await DB.put('sessions', x);
+          for (const n of notes) await DB.put('notes', n);
+          const restore = async (store, items, folder, defType) => {
+            for (const it of items) {
+              let blob = null;
+              if (files && files[folder + '/' + it.id]) blob = new Blob([files[folder + '/' + it.id]], { type: it.mimeType || it.type || defType });
+              else if (it.blobBase64) blob = Utils.base64ToBlob(it.blobBase64, it.mimeType || it.type || defType);
+              if (!blob) continue;
+              const clean = { ...it, blob };
               delete clean.blobBase64;
-              await DB.put('audioSegments', clean);
+              await DB.put(store, clean);
             }
-          }
-          for (const att of (data.attachments || [])) {
-            if (att.blobBase64) {
-              const blob = Utils.base64ToBlob(att.blobBase64, att.type || 'application/octet-stream');
-              const clean = { ...att, blob };
-              delete clean.blobBase64;
-              await DB.put('attachments', clean);
-            }
-          }
+          };
+          await restore('audioSegments', segs, 'audio', 'audio/webm');
+          await restore('attachments', atts, 'adjuntos', 'application/octet-stream');
 
           await App.reloadAll();
           App.syncAllSelectors();
